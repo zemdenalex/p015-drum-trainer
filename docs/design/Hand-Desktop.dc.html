@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Левая рука, компьютер</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+</helmet>
+
+<div style="{{rootStyle}}">
+
+  <nav style="flex: 0 0 220px; box-sizing: border-box; padding: 28px 16px; display: flex; flex-direction: column; gap: 4px; background: var(--paper); border-right: 1px solid var(--rule)">
+    <div style="font-weight: 700; font-size: 20px; padding: 0 14px 24px">Drum Trainer</div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+      <button type="button" style="{{n.style}}">{{n.label}}</button>
+    </sc-for>
+    <div style="margin-top: auto; padding: 16px 14px; border-radius: 12px; background: var(--paper2)">
+      <div style="font-size: 14px; color: var(--mute)">{{t.loadLabel}}</div>
+      <div style="font-size: 24px; font-weight: 700; margin: 4px 0 10px">{{t.loadValue}}</div>
+      <div style="height: 8px; border-radius: 4px; background: var(--track); overflow: hidden"><div style="width: 62%; height: 100%; background: var(--L)"></div></div>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 640px; min-width: 0; box-sizing: border-box; padding: 32px 40px 0; display: flex; flex-direction: column; gap: 24px">
+
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px">
+      <div>
+        <h1 style="margin: 0; font-weight: 700; font-size: 38px; line-height: 1.1">{{t.title}}</h1>
+        <p style="margin: 10px 0 0; color: var(--mute); font-size: 17px; line-height: 1.45; max-width: 62ch">{{t.lede}}</p>
+      </div>
+      <button type="button" style="{{ghostStyle}}">{{t.again}}</button>
+    </header>
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+        <div style="background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 14px">
+          <div>
+            <div style="font-size: 17px; font-weight: 600">{{c.title}}</div>
+            <div style="font-size: 14px; color: var(--mute); margin-top: 3px; line-height: 1.4">{{c.hint}}</div>
+          </div>
+          <sc-for list="{{c.bars}}" as="b" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; justify-content: space-between; align-items: baseline">
+                <span style="{{b.nameStyle}}">{{b.name}}</span>
+                <span style="font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums">{{b.val}}</span>
+              </div>
+              <div style="height: 12px; border-radius: 6px; background: var(--track); overflow: hidden"><div style="{{b.fillStyle}}"></div></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+      <div style="flex: 3 1 460px; min-width: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline">
+          <span style="font-size: 17px; font-weight: 600">{{t.ladderTitle}}</span>
+          <span style="font-size: 14px; color: var(--mute)">{{t.unit}}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ladder}}" as="p" hint-placeholder-count="11">
+            <div style="{{p.style}}">{{p.bpm}}</div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--mute)">
+          <span>{{t.legend1}}</span>
+          <span>{{t.legend2}}</span>
+          <span>{{t.legend3}}</span>
+        </div>
+      </div>
+
+      <div style="flex: 2 1 320px; min-width: 0; background: var(--primary); color: var(--onPrimary); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-size: 20px; font-weight: 700; line-height: 1.2">{{t.nextTitle}}</div>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; opacity: 0.85">{{t.nextText}}</p>
+        <button type="button" style="align-self: flex-start; min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; background: var(--onPrimary); color: var(--primary); font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{t.nextButton}}</button>
+      </div>
+    </section>
+
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; color: var(--mute)">{{t.note}}</div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; background: var(--paper); border: 1px solid var(--rule); border-bottom: 0; border-radius: 14px 14px 0 0; padding: 14px 22px">
+        <button type="button" aria-label="{{t.play}}" style="width: 52px; height: 52px; border-radius: 26px; border: 0; background: var(--primary); display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 3 L19 11 L6 19 Z" fill="var(--onPrimary)"/></svg>
+        </button>
+        <span style="font-weight: 700; font-size: 30px; font-variant-numeric: tabular-nums">90</span>
+        <span style="color: var(--mute); font-size: 15px">{{t.dockText}}</span>
+        <div style="display: flex; gap: 6px; margin-left: auto">
+          <button type="button" aria-label="{{t.slower}}" style="{{dockBtn}}">−5</button>
+          <button type="button" aria-label="{{t.faster}}" style="{{dockBtn}}">+5</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"lang":{"editor":"enum","options":["ru","en"],"default":"ru"},"$preview":{"width":1360,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const PAL = {
+      light: { bg:'#e9edf1', paper:'#fbfcfd', paper2:'#f3f6f8', ink:'#14202b', mute:'#566371', rule:'#d3dae1', L:'#c25400', R:'#1f5fbf', onL:'#ffffff', primary:'#14202b', onPrimary:'#ffffff', track:'#e1e6eb', old:'#8fa3b6', navOn:'#e9edf1' },
+      dark: { bg:'#1b2027', paper:'#232a33', paper2:'#2a323d', ink:'#e9e6df', mute:'#9aa3ae', rule:'#333c48', L:'#ff9f43', R:'#5ab0ff', onL:'#1b2027', primary:'#e9e6df', onPrimary:'#1b2027', track:'#2f3844', old:'#6c7a8c', navOn:'#2a323d' }
+    };
+    const TXT = {
+      ru: {
+        nav: ['Сегодня','Левая рука','Упражнения','Метроном','Песни','Прогресс'],
+        loadLabel: 'Нагрузка на левую', loadValue: '5 из 8 минут',
+        title: 'Левая рука', lede: 'Измерения от 3 октября и сравнение с 12 сентября. Левая в лучшей форме, чем в начале, но второй удар в паре ещё проседает.', again: 'Пройти диагностику заново',
+        left: 'Левая', right: 'Правая', now: 'Сейчас', then: '12 сентября',
+        c1: 'Сброс палочки', h1: 'Сколько мелких отскоков делает палочка сама.',
+        c2: 'Второй удар в паре', h2: 'Громкость второго удара к первому, цель 0,9 и выше.', v2l: '0,72', v2r: '0,94',
+        c3: 'Громкость левой к правой', h3: 'Одиночные удары на 100 ударов в минуту.',
+        c4: 'Время до зажима', h4: 'Левая соло на 80, минут до первого напряжения.',
+        ladderTitle: 'Лесенка: двойные левой, восьмые', unit: 'ударов в минуту',
+        legend1: 'Закрашено: чисто и легко', legend2: 'Пунктир: чисто, но с напряжением', legend3: 'Контур: ещё не пробовал',
+        nextTitle: 'Следующий шаг на сегодня', nextText: 'Двойные левой на 70, три подхода по 30 секунд с паузой. Темп поднимем, когда второй удар станет не тише 0,85 от первого.', nextButton: 'Начать с этого',
+        note: 'Цифры на макете примерные.', play: 'Запустить метроном', dockText: 'ударов в минуту, 4/4, восьмые', slower: 'Медленнее на 5', faster: 'Быстрее на 5'
+      },
+      en: {
+        nav: ['Today','Left hand','Exercises','Metronome','Songs','Progress'],
+        loadLabel: 'Left-hand load', loadValue: '5 of 8 minutes',
+        title: 'Left hand', lede: 'Measured on October 3, compared with September 12. The left hand is in better shape than at the start, but the second stroke of a pair still sags.', again: 'Run the assessment again',
+        left: 'Left', right: 'Right', now: 'Now', then: 'Sept 12',
+        c1: 'Stick drop', h1: 'How many small bounces the stick makes by itself.',
+        c2: 'Second stroke of a pair', h2: 'Volume of the second stroke relative to the first, goal 0.9 or higher.', v2l: '0.72', v2r: '0.94',
+        c3: 'Left volume vs right', h3: 'Single strokes at 100 BPM.',
+        c4: 'Time to tension', h4: 'Left hand solo at 80, minutes until the first tension.',
+        ladderTitle: 'Ladder: left-hand doubles, eighths', unit: 'BPM',
+        legend1: 'Filled: clean and easy', legend2: 'Dashed: clean but tense', legend3: 'Outline: not tried yet',
+        nextTitle: 'Next step for today', nextText: 'Left-hand doubles at 70, three sets of 30 seconds with rests. We raise the tempo once the second stroke reaches 0.85 of the first.', nextButton: 'Start with this',
+        note: 'Numbers in this mockup are sample data.', play: 'Start metronome', dockText: 'beats per minute, 4/4, eighths', slower: 'Slower by 5', faster: 'Faster by 5'
+      }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const lang = this.props.lang === 'en' ? 'en' : 'ru';
+    const P = PAL[theme];
+    const t = TXT[lang];
+    const vars = '--bg:' + P.bg + ';--paper:' + P.paper + ';--paper2:' + P.paper2 + ';--ink:' + P.ink + ';--mute:' + P.mute + ';--rule:' + P.rule + ';--L:' + P.L + ';--R:' + P.R + ';--primary:' + P.primary + ';--onPrimary:' + P.onPrimary + ';--track:' + P.track + ';';
+    const rootStyle = vars + "width:100%;min-height:860px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:stretch;background:var(--bg);color:var(--ink);font-family:'Golos Text',system-ui,sans-serif";
+
+    const nav = t.nav.map((label, i) => ({ label, style: 'display:block;width:100%;box-sizing:border-box;text-align:left;border:0;font-family:inherit;font-size:16px;cursor:pointer;padding:12px 14px;border-radius:10px;min-height:44px;background:' + (i === 1 ? P.navOn : 'transparent') + ';color:' + (i === 1 ? P.ink : P.mute) + ';font-weight:' + (i === 1 ? 600 : 400) }));
+    const ghostStyle = 'min-height:48px;padding:0 22px;border-radius:12px;font-family:inherit;font-size:16px;cursor:pointer;background:' + P.paper + ';color:' + P.ink + ';border:1.5px solid ' + P.rule;
+    const dockBtn = 'width:44px;height:44px;border-radius:22px;font-family:inherit;font-size:16px;cursor:pointer;background:transparent;color:' + P.ink + ';border:1.5px solid ' + P.rule;
+
+    const bar = (name, kind, val, w) => {
+      const color = kind === 'L' ? P.L : kind === 'R' ? P.R : P.old;
+      return { name, val, nameStyle: 'font-size:14px;font-weight:600;color:' + color, fillStyle: 'height:100%;border-radius:6px;width:' + w + ';background:' + color };
+    };
+    const cards = [
+      { title: t.c1, hint: t.h1, bars: [bar(t.left, 'L', '4', '50%'), bar(t.right, 'R', '8', '100%')] },
+      { title: t.c2, hint: t.h2, bars: [bar(t.left, 'L', t.v2l, '72%'), bar(t.right, 'R', t.v2r, '94%')] },
+      { title: t.c3, hint: t.h3, bars: [bar(t.left, 'L', '83%', '83%'), bar(t.right, 'R', '100%', '100%')] },
+      { title: t.c4, hint: t.h4, bars: [bar(t.now, 'L', '7:40', '64%'), bar(t.then, 'old', '4:10', '35%')] }
+    ];
+
+    const state = { 60: 'easy', 65: 'easy', 70: 'easy', 75: 'tense', 80: 'tense' };
+    const pillBase = 'min-width:64px;min-height:44px;box-sizing:border-box;border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;padding:0 14px;font-variant-numeric:tabular-nums;';
+    const pillLook = (s) => s === 'easy' ? 'background:' + P.L + ';color:' + P.onL : s === 'tense' ? 'border:2px dashed ' + P.L + ';color:' + P.L : 'border:2px solid ' + P.rule + ';color:' + P.mute;
+    const ladder = [60,65,70,75,80,85,90,95,100,105,110].map((bpm) => ({ bpm: String(bpm), style: pillBase + pillLook(state[bpm] || 'todo') }));
+
+    return { rootStyle, nav, ghostStyle, dockBtn, cards, ladder, t };
+  }
+}
+</script>
+</body>
+</html>

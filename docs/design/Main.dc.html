@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>План дня, компьютер</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+</helmet>
+
+<div style="{{rootStyle}}">
+
+  <nav style="flex: 0 0 220px; box-sizing: border-box; padding: 28px 16px; display: flex; flex-direction: column; gap: 4px; background: var(--paper); border-right: 1px solid var(--rule)">
+    <div style="font-weight: 700; font-size: 20px; padding: 0 14px 24px">Drum Trainer</div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+      <button type="button" style="{{n.style}}">{{n.label}}</button>
+    </sc-for>
+    <div style="margin-top: auto; padding: 16px 14px; border-radius: 12px; background: var(--paper2)">
+      <div style="font-size: 14px; color: var(--mute)">{{t.loadLabel}}</div>
+      <div style="font-size: 24px; font-weight: 700; margin: 4px 0 10px">{{t.loadValue}}</div>
+      <div style="height: 8px; border-radius: 4px; background: var(--track); overflow: hidden"><div style="width: 62%; height: 100%; background: var(--L)"></div></div>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 640px; min-width: 0; box-sizing: border-box; padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 24px">
+
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px">
+      <div>
+        <div style="font-size: 16px; color: var(--mute)">{{t.date}}</div>
+        <h1 style="margin: 4px 0 0; font-weight: 700; font-size: 38px; line-height: 1.1">{{t.title}}</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 14px; color: var(--mute)">{{t.minutes}}</span>
+          <div style="display: flex; gap: 6px">
+            <sc-for list="{{mins}}" as="m" hint-placeholder-count="6">
+              <button type="button" aria-pressed="{{m.on}}" style="{{m.style}}">{{m.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 14px; color: var(--mute)">{{t.handToday}}</span>
+          <div style="display: flex; gap: 6px">
+            <sc-for list="{{hand}}" as="h" hint-placeholder-count="3">
+              <button type="button" aria-pressed="{{h.on}}" style="{{h.style}}">{{h.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+      <section style="flex: 999 1 560px; min-width: 0; background: var(--paper); border-radius: 14px; border: 1px solid var(--rule); overflow: hidden">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 18px 22px; background: var(--paper2)">
+          <span style="font-weight: 600; font-size: 19px">{{t.planTitle}}</span>
+          <span style="font-size: 14px; color: var(--mute)">{{t.planLoad}}</span>
+        </div>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="11">
+          <div style="{{r.style}}">
+            <span style="flex: 0 0 48px; font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums">{{r.time}}</span>
+            <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+              <span style="font-size: 17px; font-weight: 500">{{r.title}}</span>
+              <span style="font-size: 14px; color: var(--mute)">{{r.meta}}</span>
+            </div>
+            <div style="flex: 0 0 auto; display: flex; gap: 2px">
+              <sc-for list="{{r.glyphs}}" as="g" hint-placeholder-count="4">
+                <span style="{{g.style}}">{{g.h}}</span>
+              </sc-for>
+            </div>
+            <div style="flex: 0 0 38px; display: flex; gap: 3px" aria-label="{{t.dotsLabel}}">
+              <sc-for list="{{r.dots}}" as="d" hint-placeholder-count="3">
+                <span style="{{d.style}}"></span>
+              </sc-for>
+            </div>
+            <span style="flex: 0 0 60px; text-align: right; font-size: 15px; color: var(--mute)">{{r.dur}}</span>
+          </div>
+        </sc-for>
+      </section>
+
+      <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <div style="background: var(--primary); color: var(--onPrimary); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+          <div style="font-size: 21px; font-weight: 700; line-height: 1.2">{{t.startTitle}}</div>
+          <div style="font-size: 15px; line-height: 1.5; opacity: 0.8">{{t.startText}}</div>
+          <button type="button" style="min-height: 52px; border: 0; border-radius: 12px; background: var(--onPrimary); color: var(--primary); font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{t.startButton}}</button>
+        </div>
+
+        <div style="background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 17px; font-weight: 600">{{t.chartTitle}}</div>
+          <svg viewBox="0 0 300 120" width="100%" role="img" aria-label="{{t.chartAria}}">
+            <line x1="10" y1="100" x2="290" y2="100" stroke="var(--rule)"/>
+            <line x1="10" y1="60" x2="290" y2="60" stroke="var(--track)"/>
+            <line x1="10" y1="20" x2="290" y2="20" stroke="var(--track)"/>
+            <polyline points="30,28 110,40 190,52 270,68" fill="none" stroke="var(--L)" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="30" cy="28" r="5" fill="var(--L)"/><circle cx="110" cy="40" r="5" fill="var(--L)"/><circle cx="190" cy="52" r="5" fill="var(--L)"/><circle cx="270" cy="68" r="5" fill="var(--L)"/>
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--mute)"><span>{{t.chartFrom}}</span><span>{{t.chartTo}}</span></div>
+          <div style="font-size: 14px; color: var(--mute); line-height: 1.45">{{t.chartNote}}</div>
+        </div>
+
+        <div style="background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 17px; font-weight: 600">{{t.weekTitle}}</div>
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+            <sc-for list="{{week}}" as="w" hint-placeholder-count="7">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+                <div style="{{w.style}}">{{w.min}}</div>
+                <span style="font-size: 13px; color: var(--mute)">{{w.day}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"lang":{"editor":"enum","options":["ru","en"],"default":"ru"},"$preview":{"width":1360,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const PAL = {
+      light: { bg:'#e9edf1', paper:'#fbfcfd', paper2:'#f3f6f8', ink:'#14202b', mute:'#566371', rule:'#d3dae1', L:'#c25400', R:'#1f5fbf', Lbg:'rgba(194,84,0,.10)', Rbg:'rgba(31,95,191,.10)', onL:'#ffffff', onR:'#ffffff', primary:'#14202b', onPrimary:'#ffffff', track:'#e1e6eb', old:'#8fa3b6', warn:'#b3261e', hatch:'#f1f4f7', navOn:'#e9edf1', weekOn:'#14202b', weekOnInk:'#ffffff', weekMid:'#8fa3b6', weekMidInk:'#0d1620', weekOff:'#eef1f4' },
+      dark: { bg:'#1b2027', paper:'#232a33', paper2:'#2a323d', ink:'#e9e6df', mute:'#9aa3ae', rule:'#333c48', L:'#ff9f43', R:'#5ab0ff', Lbg:'rgba(255,159,67,.14)', Rbg:'rgba(90,176,255,.14)', onL:'#1b2027', onR:'#1b2027', primary:'#e9e6df', onPrimary:'#1b2027', track:'#2f3844', old:'#6c7a8c', warn:'#ff8a7d', hatch:'#1f252d', navOn:'#2a323d', weekOn:'#e9e6df', weekOnInk:'#1b2027', weekMid:'#56637a', weekMidInk:'#ffffff', weekOff:'#2a323d' }
+    };
+    const TXT = {
+      ru: {
+        nav: ['Сегодня','Левая рука','Упражнения','Метроном','Песни','Прогресс'],
+        loadLabel: 'Нагрузка на левую', loadValue: '5 из 8 минут',
+        date: 'Суббота, 10 октября', title: 'Занятие на сегодня',
+        minutes: 'Сколько минут', handToday: 'Левая рука сегодня', hand: ['Свежая','Усталая','Болит'],
+        planTitle: 'План на 60 минут', planLoad: 'Нагрузка на левую: 6 минут из 8', dotsLabel: 'Нагрузка на левую',
+        startTitle: 'Начать с первого блока', startText: 'Метроном и таймер включатся сами. Темп каждого блока взят из твоих прошлых занятий.', startButton: 'Начать занятие',
+        chartTitle: 'Напряжение левой по неделям', chartAria: 'Среднее напряжение левой по четырём неделям: 2,6; 2,3; 2,0; 1,6', chartFrom: '4 нед. назад', chartTo: 'эта неделя', chartNote: 'Чем ниже, тем свободнее рука. Пример данных.',
+        weekTitle: 'Эта неделя', days: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], unit: 'уд/мин', min: 'мин'
+      },
+      en: {
+        nav: ['Today','Left hand','Exercises','Metronome','Songs','Progress'],
+        loadLabel: 'Left-hand load', loadValue: '5 of 8 minutes',
+        date: 'Saturday, October 10', title: "Today's session",
+        minutes: 'Minutes', handToday: 'Left hand today', hand: ['Fresh','Tired','Sore'],
+        planTitle: '60-minute plan', planLoad: 'Left-hand load: 6 of 8 minutes', dotsLabel: 'Left-hand load',
+        startTitle: 'Start with the first block', startText: "The metronome and timer start on their own. Each block's tempo comes from your past sessions.", startButton: 'Start session',
+        chartTitle: 'Left-hand tension by week', chartAria: 'Average left-hand tension over four weeks: 2.6, 2.3, 2.0, 1.6', chartFrom: '4 weeks ago', chartTo: 'this week', chartNote: 'Lower means a freer hand. Sample data.',
+        weekTitle: 'This week', days: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], unit: 'BPM', min: 'min'
+      }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const lang = this.props.lang === 'en' ? 'en' : 'ru';
+    const P = PAL[theme];
+    const t = TXT[lang];
+    const vars = '--bg:' + P.bg + ';--paper:' + P.paper + ';--paper2:' + P.paper2 + ';--ink:' + P.ink + ';--mute:' + P.mute + ';--rule:' + P.rule + ';--L:' + P.L + ';--R:' + P.R + ';--primary:' + P.primary + ';--onPrimary:' + P.onPrimary + ';--track:' + P.track + ';';
+    const rootStyle = vars + "width:100%;min-height:860px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:stretch;background:var(--bg);color:var(--ink);font-family:'Golos Text',system-ui,sans-serif";
+
+    const nav = t.nav.map((label, i) => ({ label, style: 'display:block;width:100%;box-sizing:border-box;text-align:left;border:0;font-family:inherit;font-size:16px;cursor:pointer;padding:12px 14px;border-radius:10px;min-height:44px;background:' + (i === 0 ? P.navOn : 'transparent') + ';color:' + (i === 0 ? P.ink : P.mute) + ';font-weight:' + (i === 0 ? 600 : 400) }));
+    const chip = (on) => 'font-family:inherit;cursor:pointer;font-size:16px;min-width:56px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid ' + (on ? P.primary : P.rule) + ';background:' + (on ? P.primary : P.paper) + ';color:' + (on ? P.onPrimary : P.ink) + ';font-weight:' + (on ? 600 : 400);
+    const mins = [15,30,45,60,90,120].map((n) => ({ label: String(n), on: n === 60, style: chip(n === 60) }));
+    const hand = t.hand.map((label, i) => ({ label, on: i === 0, style: chip(i === 0) }));
+
+    const RU = lang === 'ru';
+    const glyphStyle = (h) => 'font-weight:600;font-size:14px;width:18px;text-align:center;color:' + (h === 'L' ? P.L : h === 'R' ? P.R : P.ink);
+    const g = (s) => s ? s.split(' ').map((h) => ({ h, style: glyphStyle(h) })) : [];
+    const dots = (n) => [0,1,2].map((i) => ({ style: 'width:9px;height:9px;border-radius:5px;box-sizing:border-box;border:1.5px solid ' + P.L + ';background:' + (i < n ? P.L : 'transparent') }));
+    const rowStyle = (rest) => 'display:flex;align-items:center;gap:16px;padding:14px 22px;border-top:1px solid ' + P.rule + (rest ? ';background:repeating-linear-gradient(135deg,' + P.hatch + ' 0 8px,' + P.paper + ' 8px 16px)' : '');
+    const bpm = (n) => n + ' ' + t.unit;
+    const dur = (n) => n + ' ' + t.min;
+    const rows = [
+      { time: '0:00', title: RU ? 'Сброс палочки' : 'Stick drop', meta: RU ? 'без метронома, считай отскоки' : 'no metronome, count the bounces', gl: 'L', d: 1, n: 2, rest: false },
+      { time: '0:02', title: RU ? 'Свободный удар левой, четверти' : 'Free left-hand strokes, quarters', meta: bpm(50), gl: 'L L L L', d: 1, n: 3, rest: false },
+      { time: '0:05', title: RU ? 'Левая соло, восьмые' : 'Left hand solo, eighths', meta: bpm(70), gl: 'L L', d: 2, n: 4, rest: false },
+      { time: '0:09', title: RU ? 'Пауза: встряхнуть кисти' : 'Rest: shake out your wrists', meta: RU ? 'левая отдыхает' : 'left hand rests', gl: '', d: 0, n: 2, rest: true },
+      { time: '0:11', title: RU ? 'Двойные, восьмые' : 'Doubles, eighths', meta: bpm(65) + (RU ? ', цель 90' : ', goal 90'), gl: 'R R L L', d: 2, n: 10, rest: false },
+      { time: '0:21', title: RU ? 'Одиночные, шестнадцатые' : 'Singles, sixteenths', meta: bpm(80), gl: 'R L R L', d: 2, n: 8, rest: false },
+      { time: '0:29', title: RU ? 'Одиночный парадиддл' : 'Single paradiddle', meta: bpm(75), gl: 'R L R R', d: 2, n: 8, rest: false },
+      { time: '0:37', title: RU ? 'Перерыв' : 'Break', meta: RU ? 'вода, плечи, шея' : 'water, shoulders, neck', gl: '', d: 0, n: 3, rest: true },
+      { time: '0:40', title: RU ? 'Рок-восьмые: хэт и бэкбит' : 'Rock eighths: hat and backbeat', meta: bpm(90), gl: 'R R B R', d: 1, n: 10, rest: false },
+      { time: '0:50', title: RU ? 'Песня «I Will Survive» по таймеру' : 'Song "I Will Survive" on a timer', meta: RU ? 'прогон куплета и припева' : 'verse and chorus run-through', gl: '', d: 1, n: 7, rest: false },
+      { time: '0:57', title: RU ? 'Заминка: медленные одиночные' : 'Cool-down: slow singles', meta: bpm(50), gl: 'R L R L', d: 0, n: 3, rest: false }
+    ].map((r) => ({ time: r.time, title: r.title, meta: r.meta, glyphs: g(r.gl), dots: dots(r.d), dur: dur(r.n), style: rowStyle(r.rest) }));
+
+    const vals = [45, 30, 0, 60, 40, 0, 0];
+    const week = vals.map((v, i) => ({
+      day: t.days[i],
+      min: v ? String(v) : '–',
+      style: 'width:100%;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:' + (v ? (v >= 45 ? P.weekOn : P.weekMid) : P.weekOff) + ';color:' + (v ? (v >= 45 ? P.weekOnInk : P.weekMidInk) : P.mute)
+    }));
+
+    return { rootStyle, nav, mins, hand, rows, week, t };
+  }
+}
+</script>
+</body>
+</html>

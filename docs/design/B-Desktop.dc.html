@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Расписание, компьютер</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Roboto+Slab:wght@500;600;700&display=swap">
+<style>
+body{margin:0;background:#e9edf1}
+.b-root{--paper:#fbfcfd;--ink:#14202b;--mute:#566371;--rule:#d3dae1;--L:#c25400;--R:#1f5fbf;font-family:'Golos Text',system-ui,sans-serif;color:var(--ink);background:#e9edf1}
+.b-root button{font-family:inherit;cursor:pointer}
+.b-root button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.b-chip{border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);font-size:16px;min-width:56px;min-height:44px;padding:0 14px;border-radius:10px}
+.b-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+.b-row{display:flex;align-items:center;gap:18px;padding:14px 22px;border-top:1px solid var(--rule)}
+.b-row.rest{background:repeating-linear-gradient(135deg,#f1f4f7 0 8px,#fbfcfd 8px 16px)}
+.b-g{font-weight:600;font-size:14px;width:18px;text-align:center}
+.b-g.L{color:var(--L)}
+.b-g.R{color:var(--R)}
+.b-g.B{color:var(--ink)}
+.b-dot{width:9px;height:9px;border-radius:5px;border:1.5px solid var(--L);box-sizing:border-box}
+.b-dot.on{background:var(--L)}
+</style>
+</helmet>
+
+<div class="b-root" style="width: 100%; min-height: 860px; box-sizing: border-box; padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 24px">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px">
+    <div>
+      <div style="font-size: 16px; color: #566371">Суббота, 10 октября</div>
+      <h1 style="margin: 4px 0 0; font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 40px; line-height: 1.1">Занятие на сегодня</h1>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 14px; color: #566371">Сколько минут</span>
+        <div style="display: flex; gap: 6px">
+          <sc-for list="{{mins}}" as="m" hint-placeholder-count="6">
+            <button class="b-chip" aria-pressed="{{m.on}}">{{m.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 14px; color: #566371">Левая рука сегодня</span>
+        <div style="display: flex; gap: 6px">
+          <sc-for list="{{hand}}" as="h" hint-placeholder-count="3">
+            <button class="b-chip" aria-pressed="{{h.on}}">{{h.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <section style="flex: 999 1 620px; min-width: 0; background: #fbfcfd; border-radius: 14px; border: 1px solid #d3dae1; overflow: hidden">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 22px; background: #f3f6f8">
+        <span style="font-family: 'Roboto Slab', serif; font-weight: 600; font-size: 20px">План на 60 минут</span>
+        <span style="font-size: 14px; color: #566371">Нагрузка на левую: 6 минут из 8</span>
+      </div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="11">
+        <div class="b-row {{r.cls}}">
+          <span style="flex: 0 0 52px; font-family: 'Roboto Slab', serif; font-weight: 600; font-size: 18px; font-variant-numeric: tabular-nums">{{r.time}}</span>
+          <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 17px; font-weight: 500">{{r.title}}</span>
+            <span style="font-size: 14px; color: #566371">{{r.meta}}</span>
+          </div>
+          <div style="flex: 0 0 auto; display: flex; gap: 2px">
+            <sc-for list="{{r.glyphs}}" as="g" hint-placeholder-count="4">
+              <span class="b-g {{g.h}}">{{g.h}}</span>
+            </sc-for>
+          </div>
+          <div style="flex: 0 0 38px; display: flex; gap: 3px" aria-label="Нагрузка на левую">
+            <sc-for list="{{r.dots}}" as="d" hint-placeholder-count="3">
+              <span class="b-dot {{d.cls}}"></span>
+            </sc-for>
+          </div>
+          <span style="flex: 0 0 56px; text-align: right; font-size: 15px; color: #566371">{{r.dur}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <div style="background: #14202b; color: #fff; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-family: 'Roboto Slab', serif; font-size: 22px; font-weight: 600">Начать с первого блока</div>
+        <div style="font-size: 15px; color: #c4ced8; line-height: 1.5">Метроном и таймер включатся сами. Темп каждого блока взят из твоих прошлых занятий.</div>
+        <button style="min-height: 52px; border: 0; border-radius: 12px; background: #fff; color: #14202b; font-size: 17px; font-weight: 600">Начать занятие</button>
+      </div>
+
+      <div style="background: #fbfcfd; border: 1px solid #d3dae1; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-family: 'Roboto Slab', serif; font-size: 18px; font-weight: 600">Напряжение левой по неделям</div>
+        <svg viewBox="0 0 300 120" width="100%" role="img" aria-label="Среднее напряжение левой по четырём неделям: 2,6; 2,3; 2,0; 1,6">
+          <line x1="10" y1="100" x2="290" y2="100" stroke="#d3dae1"/>
+          <line x1="10" y1="60" x2="290" y2="60" stroke="#e5eaef"/>
+          <line x1="10" y1="20" x2="290" y2="20" stroke="#e5eaef"/>
+          <polyline points="30,28 110,40 190,52 270,68" fill="none" stroke="#c25400" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="30" cy="28" r="5" fill="#c25400"/><circle cx="110" cy="40" r="5" fill="#c25400"/><circle cx="190" cy="52" r="5" fill="#c25400"/><circle cx="270" cy="68" r="5" fill="#c25400"/>
+        </svg>
+        <div style="display: flex; justify-content: space-between; font-size: 13px; color: #566371"><span>4 нед. назад</span><span>эта неделя</span></div>
+        <div style="font-size: 14px; color: #566371; line-height: 1.45">Чем ниже, тем свободнее рука. Пример данных.</div>
+      </div>
+
+      <div style="background: #fbfcfd; border: 1px solid #d3dae1; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-family: 'Roboto Slab', serif; font-size: 18px; font-weight: 600">Эта неделя</div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{week}}" as="w" hint-placeholder-count="7">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+              <div style="width: 100%; height: 44px; border-radius: 8px; background: {{w.fill}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: {{w.ink}}">{{w.min}}</div>
+              <span style="font-size: 13px; color: #566371">{{w.day}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mins = [15,30,45,60,90,120].map((n) => ({ label: String(n), on: n === 60 }));
+    const hand = ['Свежая','Усталая','Болит'].map((label, i) => ({ label, on: i === 0 }));
+    const g = (s) => s.split(' ').map((h) => ({ h }));
+    const dots = (n) => [0,1,2].map((i) => ({ cls: i < n ? 'on' : '' }));
+    const rows = [
+      { time: '0:00', title: 'Сброс палочки', meta: 'без метронома, считай отскоки', glyphs: g('L'), dots: dots(1), dur: '2 мин', cls: '' },
+      { time: '0:02', title: 'Свободный удар левой, четверти', meta: '50 ударов в минуту', glyphs: g('L L L L'), dots: dots(1), dur: '3 мин', cls: '' },
+      { time: '0:05', title: 'Левая соло, восьмые', meta: '70 ударов в минуту', glyphs: g('L L'), dots: dots(2), dur: '4 мин', cls: '' },
+      { time: '0:09', title: 'Пауза: встряхнуть кисти', meta: 'левая отдыхает', glyphs: [], dots: dots(0), dur: '2 мин', cls: 'rest' },
+      { time: '0:11', title: 'Двойные, восьмые', meta: '65 ударов в минуту, цель 90', glyphs: g('R R L L'), dots: dots(2), dur: '10 мин', cls: '' },
+      { time: '0:21', title: 'Одиночные, шестнадцатые', meta: '80 ударов в минуту', glyphs: g('R L R L'), dots: dots(2), dur: '8 мин', cls: '' },
+      { time: '0:29', title: 'Одиночный парадиддл', meta: '75 ударов в минуту', glyphs: g('R L R R'), dots: dots(2), dur: '8 мин', cls: '' },
+      { time: '0:37', title: 'Перерыв', meta: 'вода, плечи, шея', glyphs: [], dots: dots(0), dur: '3 мин', cls: 'rest' },
+      { time: '0:40', title: 'Рок-восьмые: хэт и бэкбит', meta: '90 ударов в минуту', glyphs: g('R R B R'), dots: dots(1), dur: '10 мин', cls: '' },
+      { time: '0:50', title: 'Песня «I Will Survive» по таймеру', meta: 'прогон куплета и припева', glyphs: [], dots: dots(1), dur: '7 мин', cls: '' },
+      { time: '0:57', title: 'Заминка: медленные одиночные', meta: '50 ударов в минуту', glyphs: g('R L R L'), dots: dots(0), dur: '3 мин', cls: '' }
+    ];
+    const vals = [45, 30, 0, 60, 40, 0, 0];
+    const days = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+    const week = vals.map((v, i) => ({
+      day: days[i],
+      min: v ? String(v) : '–',
+      fill: v ? (v >= 45 ? '#14202b' : '#8fa3b6') : '#eef1f4',
+      ink: v ? (v >= 45 ? '#ffffff' : '#0d1620') : '#566371'
+    }));
+    return { mins, hand, rows, week };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today, mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style>
+</helmet>
+
+<div style="{{rootStyle}}">
+
+  <div style="flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 22px 16px 0; display: flex; flex-direction: column; gap: 14px">
+
+    <header>
+      <div style="font-size: 15px; color: var(--mute)">{{t.date}}</div>
+      <h1 style="margin: 2px 0 0; font-weight: 700; font-size: 29px; line-height: 1.1">{{t.title}}</h1>
+    </header>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 14px; color: var(--mute)">{{t.minutes}}</span>
+      <div style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 0 16px">
+        <sc-for list="{{mins}}" as="m" hint-placeholder-count="6">
+          <button type="button" aria-pressed="{{m.on}}" style="{{m.style}}">{{m.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 14px; color: var(--mute)">{{t.handToday}}</span>
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{hand}}" as="h" hint-placeholder-count="3">
+          <button type="button" aria-pressed="{{h.on}}" style="{{h.style}}">{{h.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <section style="background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; background: var(--paper2)">
+        <span style="font-weight: 600; font-size: 16px">{{t.planTitle}}</span>
+        <span style="font-size: 13px; color: var(--mute)">{{t.planLoad}}</span>
+      </div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+        <div style="{{r.style}}">
+          <span style="flex: 0 0 38px; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums">{{r.time}}</span>
+          <span style="flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 500; line-height: 1.25">{{r.title}}</span>
+          <div style="flex: 0 0 auto; display: flex; gap: 3px" aria-label="{{t.dotsLabel}}">
+            <sc-for list="{{r.dots}}" as="d" hint-placeholder-count="3">
+              <span style="{{d.style}}"></span>
+            </sc-for>
+          </div>
+          <span style="flex: 0 0 50px; text-align: right; font-size: 13px; color: var(--mute)">{{r.dur}}</span>
+        </div>
+      </sc-for>
+    </section>
+  </div>
+
+  <div style="flex: 0 0 auto; padding: 10px 16px 12px; background: var(--bg); box-shadow: 0 -10px 16px var(--bg)">
+    <button type="button" style="width: 100%; min-height: 54px; border: 0; border-radius: 12px; background: var(--primary); color: var(--onPrimary); font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{t.startButton}}</button>
+  </div>
+  <nav style="flex: 0 0 auto; display: flex; border-top: 1px solid var(--rule); background: var(--paper); padding-bottom: 8px">
+    <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
+      <button type="button" style="{{tab.style}}">{{tab.label}}</button>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"lang":{"editor":"enum","options":["ru","en"],"default":"en"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const PAL = {
+      light: { bg:'#e9edf1', paper:'#fbfcfd', paper2:'#f3f6f8', ink:'#14202b', mute:'#566371', rule:'#d3dae1', L:'#c25400', R:'#1f5fbf', primary:'#14202b', onPrimary:'#ffffff', track:'#e1e6eb', hatch:'#f1f4f7' },
+      dark: { bg:'#1b2027', paper:'#232a33', paper2:'#2a323d', ink:'#e9e6df', mute:'#9aa3ae', rule:'#333c48', L:'#ff9f43', R:'#5ab0ff', primary:'#e9e6df', onPrimary:'#1b2027', track:'#2f3844', hatch:'#1f252d' }
+    };
+    const TXT = {
+      ru: {
+        tabs: ['Сегодня','Левая','Метроном','Песни','Ещё'],
+        date: 'Суббота, 10 октября', title: 'Занятие на сегодня',
+        minutes: 'Сколько минут', handToday: 'Левая рука сегодня', hand: ['Свежая','Усталая','Болит'],
+        planTitle: 'План на 60 минут', planLoad: 'левая 6 из 8 мин', dotsLabel: 'Нагрузка на левую',
+        startButton: 'Начать занятие', min: 'мин'
+      },
+      en: {
+        tabs: ['Today','Left','Metronome','Songs','More'],
+        date: 'Saturday, October 10', title: "Today's session",
+        minutes: 'Minutes', handToday: 'Left hand today', hand: ['Fresh','Tired','Sore'],
+        planTitle: '60-minute plan', planLoad: 'left hand 6 of 8 min', dotsLabel: 'Left-hand load',
+        startButton: 'Start session', min: 'min'
+      }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const lang = this.props.lang === 'ru' ? 'ru' : 'en';
+    const P = PAL[theme];
+    const t = TXT[lang];
+    const RU = lang === 'ru';
+    const vars = '--bg:' + P.bg + ';--paper:' + P.paper + ';--paper2:' + P.paper2 + ';--ink:' + P.ink + ';--mute:' + P.mute + ';--rule:' + P.rule + ';--L:' + P.L + ';--R:' + P.R + ';--primary:' + P.primary + ';--onPrimary:' + P.onPrimary + ';--track:' + P.track + ';';
+    const rootStyle = vars + "width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Golos Text',system-ui,sans-serif";
+
+    const chip = (on, grow) => 'font-family:inherit;cursor:pointer;font-size:16px;min-width:52px;min-height:44px;padding:0 12px;border-radius:10px;flex:' + (grow ? '1 1 0' : '0 0 auto') + ';border:1.5px solid ' + (on ? P.primary : P.rule) + ';background:' + (on ? P.primary : P.paper) + ';color:' + (on ? P.onPrimary : P.ink) + ';font-weight:' + (on ? 600 : 400);
+    const mins = [15,30,45,60,90,120].map((n) => ({ label: String(n), on: n === 60, style: chip(n === 60, false) }));
+    const hand = t.hand.map((label, i) => ({ label, on: i === 0, style: chip(i === 0, true) }));
+    const dots = (n) => [0,1,2].map((i) => ({ style: 'width:8px;height:8px;border-radius:4px;box-sizing:border-box;border:1.5px solid ' + P.L + ';background:' + (i < n ? P.L : 'transparent') }));
+    const rowStyle = (rest) => 'display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:56px;box-sizing:border-box;border-top:1px solid ' + P.rule + (rest ? ';background:repeating-linear-gradient(135deg,' + P.hatch + ' 0 8px,' + P.paper + ' 8px 16px)' : '');
+    const dur = (n) => n + ' ' + t.min;
+    const rows = [
+      { time: '0:00', title: RU ? 'Сброс палочки' : 'Stick drop', d: 1, n: 2, rest: false },
+      { time: '0:02', title: RU ? 'Свободный удар левой, четверти' : 'Free left-hand strokes, quarters', d: 1, n: 3, rest: false },
+      { time: '0:05', title: RU ? 'Левая соло, восьмые' : 'Left hand solo, eighths', d: 2, n: 4, rest: false },
+      { time: '0:09', title: RU ? 'Пауза: встряхнуть кисти' : 'Rest: shake out your wrists', d: 0, n: 2, rest: true },
+      { time: '0:11', title: RU ? 'Двойные, восьмые' : 'Doubles, eighths', d: 2, n: 10, rest: false },
+      { time: '0:21', title: RU ? 'Одиночные, шестнадцатые' : 'Singles, sixteenths', d: 2, n: 8, rest: false },
+      { time: '0:29', title: RU ? 'Одиночный парадиддл' : 'Single paradiddle', d: 2, n: 8, rest: false }
+    ].map((r) => ({ time: r.time, title: r.title, dots: dots(r.d), dur: dur(r.n), style: rowStyle(r.rest) }));
+
+    const tabs = t.tabs.map((label, i) => ({ label, style: 'flex:1 1 0;min-width:0;border:0;background:transparent;font-family:inherit;cursor:pointer;font-size:13px;min-height:56px;padding:0 2px;color:' + (i === 0 ? P.ink : P.mute) + ';font-weight:' + (i === 0 ? 600 : 400) + ';box-shadow:' + (i === 0 ? 'inset 0 3px 0 ' + P.ink : 'none') }));
+
+    return { rootStyle, mins, hand, rows, tabs, t };
+  }
+}
+</script>
+</body>
+</html>

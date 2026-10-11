@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сессия, телефон</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Onest:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#1b2027}
+.am-root{--panel:#232a33;--line:#333c48;--ink:#e9e6df;--mute:#9aa3ae;--L:#ff9f43;--R:#5ab0ff;font-family:'Onest',system-ui,sans-serif;color:var(--ink);background:#1b2027}
+.am-root button{font-family:inherit;cursor:pointer}
+.am-root button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.am-seg{height:6px;border-radius:3px;background:#2c3541;overflow:hidden;min-width:0}
+.am-seg.done{background:#56637a}
+.am-seg.now i{display:block;height:100%;width:62%;background:var(--ink)}
+.am-cell{box-sizing:border-box;height:88px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:600;font-size:46px;line-height:1}
+.am-cell.L{background:rgba(255,159,67,.12);border:2px solid var(--L);color:var(--L)}
+.am-cell.R{background:rgba(90,176,255,.12);border:2px solid var(--R);color:var(--R)}
+.am-cell.on.L{background:var(--L);color:#1b2027}
+.am-cell.on.R{background:var(--R);color:#1b2027}
+.am-chip{flex:0 0 auto;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15px;padding:0 16px;min-height:44px;border-radius:22px}
+.am-chip[aria-pressed="true"]{background:var(--ink);color:#1b2027;border-color:var(--ink);font-weight:600}
+.am-step{width:56px;height:56px;border-radius:28px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-family:'Oswald',sans-serif;font-size:22px;font-weight:500}
+.am-tab{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--mute);font-size:13px;min-height:56px;padding:0 2px}
+.am-tab.on{color:var(--ink);font-weight:600;box-shadow:inset 0 3px 0 var(--ink)}
+.am-tens{flex:1 1 0;min-width:0;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-size:13px;min-height:44px;border-radius:12px;padding:0 4px}
+.am-tens.sel{border-color:var(--L);box-shadow:inset 0 0 0 1px var(--L)}
+</style>
+</helmet>
+
+<div class="am-root" style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="flex: 1 1 auto; min-height: 0; padding: 22px 18px 0; display: flex; flex-direction: column; gap: 16px">
+
+    <header style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h1 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1">Двойные, восьмые</h1>
+        <span style="color: #9aa3ae; font-size: 14px">3 из 7</span>
+      </div>
+      <div style="display: flex; gap: 4px">
+        <sc-for list="{{segs}}" as="s" hint-placeholder-count="7">
+          <div class="am-seg {{s.cls}}" style="flex: {{s.grow}} 1 0"><i></i></div>
+        </sc-for>
+      </div>
+      <div style="color: #9aa3ae; font-size: 14px">До конца блока 3:50, до конца занятия 31 минута</div>
+    </header>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px">
+      <sc-for list="{{cells}}" as="c" hint-placeholder-count="8">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <div class="am-cell {{c.cls}}">{{c.hand}}</div>
+          <div style="text-align: center; font-size: 13px; color: #9aa3ae">{{c.count}}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; align-items: baseline; gap: 12px">
+      <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 92px; line-height: 0.95">70</span>
+      <span style="color: #9aa3ae; font-size: 14px; line-height: 1.35">ударов в минуту<br>цель 90</span>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button class="am-step" aria-label="Медленнее на 5">−5</button>
+      <button aria-label="Остановить" style="width: 76px; height: 76px; border-radius: 38px; border: 0; background: #e9e6df; display: flex; align-items: center; justify-content: center">
+        <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="6" y="5" width="6" height="20" rx="1.5" fill="#1b2027"/><rect x="18" y="5" width="6" height="20" rx="1.5" fill="#1b2027"/></svg>
+      </button>
+      <button class="am-step" aria-label="Быстрее на 5">+5</button>
+    </div>
+
+    <div style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -18px; padding: 0 18px">
+      <button class="am-chip" aria-pressed="true">Ведёт левая</button>
+      <button class="am-chip" aria-pressed="false">Озвучить рисунок</button>
+      <button class="am-chip" aria-pressed="true">Отсчёт</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 14px; color: #9aa3ae">Как левая сейчас</div>
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{tension}}" as="t" hint-placeholder-count="4">
+          <button class="am-tens {{t.cls}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+  </div>
+
+  <nav style="flex: 0 0 auto; display: flex; border-top: 1px solid #333c48; background: #1b2027; padding-bottom: 8px">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+      <button class="am-tab {{t.cls}}">{{t.label}}</button>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const segs = [
+      { grow: 4, cls: 'done' }, { grow: 8, cls: 'done' }, { grow: 10, cls: 'now' },
+      { grow: 8, cls: '' }, { grow: 8, cls: '' }, { grow: 18, cls: '' }, { grow: 4, cls: '' }
+    ];
+    const hands = ['R','R','L','L','R','R','L','L'];
+    const counts = ['1','и','2','и','3','и','4','и'];
+    const cells = hands.map((hand, i) => ({ hand, count: counts[i], cls: hand + (i === 2 ? ' on' : '') }));
+    const tension = ['Свободно','Чуть','Зажимается','Зажало'].map((label, i) => ({ label, cls: i === 1 ? 'sel' : '' }));
+    const tabs = ['Сегодня','Метроном','Упражнения','Песни','Прогресс'].map((label, i) => ({ label, cls: i === 0 ? 'on' : '' }));
+    return { segs, cells, tension, tabs };
+  }
+}
+</script>
+</body>
+</html>

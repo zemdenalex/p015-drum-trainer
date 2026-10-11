@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Левая рука, компьютер</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Onest:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#1c1b3a}
+.c-root{--bg:#1c1b3a;--card:#27264d;--line:#3a3968;--ink:#f1efff;--mute:#a9a7d0;--L:#ffc233;--R:#3fd0e0;font-family:'Onest',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.c-root button{font-family:inherit;cursor:pointer}
+.c-root button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.c-tab{border:0;background:transparent;color:var(--mute);font-size:16px;min-height:44px;padding:0 14px;border-radius:22px}
+.c-tab.on{background:var(--ink);color:#1c1b3a;font-weight:600}
+.c-track{height:12px;border-radius:6px;background:#1c1b3a;overflow:hidden}
+.c-track i{display:block;height:100%;border-radius:6px}
+.c-track i.L{background:var(--L)}
+.c-track i.R{background:var(--R)}
+.c-track i.old{background:#6c6a9c}
+.c-name.L{color:var(--L)}
+.c-name.R{color:var(--R)}
+.c-name.old{color:var(--mute)}
+.c-pill{min-width:64px;min-height:44px;box-sizing:border-box;border-radius:22px;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:500;font-size:15px;padding:0 14px}
+.c-pill.easy{background:var(--L);color:#1c1b3a}
+.c-pill.tense{border:2px dashed var(--L);color:var(--L)}
+.c-pill.todo{border:2px solid var(--line);color:var(--mute)}
+</style>
+</helmet>
+
+<div class="c-root" style="width: 100%; min-height: 860px; box-sizing: border-box; padding: 28px 40px 0; display: flex; flex-direction: column; gap: 26px">
+
+  <nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+    <span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 18px">Drum Trainer</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 4px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+        <button class="c-tab {{t.cls}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+  </nav>
+
+  <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px">
+    <div>
+      <h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 36px; line-height: 1.15">Левая рука</h1>
+      <p style="margin: 10px 0 0; color: #a9a7d0; font-size: 17px; max-width: 60ch">Измерения от 3 октября и сравнение с 12 сентября. Левая в лучшей форме, чем в начале, но второй удар в паре ещё проседает.</p>
+    </div>
+    <button style="min-height: 48px; padding: 0 22px; border-radius: 12px; border: 1.5px solid #5a5990; background: transparent; color: #f1efff; font-size: 16px">Пройти диагностику заново</button>
+  </header>
+
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+      <div style="background: #27264d; border-radius: 16px; padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 14px">
+        <div>
+          <div style="font-size: 17px; font-weight: 600">{{c.title}}</div>
+          <div style="font-size: 14px; color: #a9a7d0; margin-top: 3px; line-height: 1.4">{{c.hint}}</div>
+        </div>
+        <sc-for list="{{c.bars}}" as="b" hint-placeholder-count="2">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline">
+              <span class="c-name {{b.cls}}" style="font-size: 14px; font-weight: 600">{{b.name}}</span>
+              <span style="font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 22px">{{b.val}}</span>
+            </div>
+            <div class="c-track"><i class="{{b.cls}}" style="width: {{b.w}}"></i></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+  </section>
+
+  <section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+    <div style="flex: 3 1 480px; min-width: 0; background: #27264d; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline">
+        <span style="font-size: 17px; font-weight: 600">Лесенка: двойные левой, восьмые</span>
+        <span style="font-size: 14px; color: #a9a7d0">удары в минуту</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ladder}}" as="p" hint-placeholder-count="8">
+          <div class="c-pill {{p.cls}}">{{p.bpm}}</div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: #a9a7d0">
+        <span>Закрашено: чисто и легко</span>
+        <span>Пунктир: чисто, но с напряжением</span>
+        <span>Контур: ещё не пробовал</span>
+      </div>
+    </div>
+
+    <div style="flex: 2 1 340px; min-width: 0; background: #f1efff; color: #1c1b3a; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+      <div style="font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.25">Следующий шаг на сегодня</div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5">Двойные левой на 70, три подхода по 30 секунд с паузой. Темп поднимем, когда второй удар станет не тише 0,85 от первого.</p>
+      <button style="align-self: flex-start; min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; background: #1c1b3a; color: #f1efff; font-size: 16px; font-weight: 600">Начать с этого</button>
+    </div>
+  </section>
+
+  <div style="margin-top: auto; padding: 0 0 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; color: #a9a7d0">Цифры на макете примерные.</div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; background: #27264d; border-radius: 16px 16px 0 0; padding: 14px 22px">
+      <button aria-label="Запустить метроном" style="width: 52px; height: 52px; border-radius: 26px; border: 0; background: #f1efff; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 3 L19 11 L6 19 Z" fill="#1c1b3a"/></svg>
+      </button>
+      <span style="font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 28px">90</span>
+      <span style="color: #a9a7d0; font-size: 15px">ударов в минуту, 4/4, восьмые</span>
+      <div style="display: flex; gap: 6px; margin-left: auto">
+        <button style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid #5a5990; background: transparent; color: #f1efff; font-size: 16px" aria-label="Медленнее на 5">−5</button>
+        <button style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid #5a5990; background: transparent; color: #f1efff; font-size: 16px" aria-label="Быстрее на 5">+5</button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tabs = ['Левая рука','Сегодня','Упражнения','Песни','Метроном','Дневник'].map((label, i) => ({ label, cls: i === 0 ? 'on' : '' }));
+    const cards = [
+      { title: 'Сброс палочки', hint: 'Сколько мелких отскоков делает палочка сама.',
+        bars: [ { name: 'Левая', cls: 'L', val: '4', w: '50%' }, { name: 'Правая', cls: 'R', val: '8', w: '100%' } ] },
+      { title: 'Второй удар в паре', hint: 'Громкость второго удара к первому, цель 0,9 и выше.',
+        bars: [ { name: 'Левая', cls: 'L', val: '0,72', w: '72%' }, { name: 'Правая', cls: 'R', val: '0,94', w: '94%' } ] },
+      { title: 'Громкость левой к правой', hint: 'Одиночные удары на 100 ударов в минуту.',
+        bars: [ { name: 'Левая', cls: 'L', val: '83%', w: '83%' }, { name: 'Правая', cls: 'R', val: '100%', w: '100%' } ] },
+      { title: 'Время до зажима', hint: 'Левая соло на 80, минут до первого напряжения.',
+        bars: [ { name: 'Сейчас', cls: 'L', val: '7:40', w: '64%' }, { name: '12 сентября', cls: 'old', val: '4:10', w: '35%' } ] }
+    ];
+    const state = { 60: 'easy', 65: 'easy', 70: 'easy', 75: 'tense', 80: 'tense' };
+    const ladder = [60,65,70,75,80,85,90,95,100,105,110].map((bpm) => ({ bpm: String(bpm), cls: state[bpm] || 'todo' }));
+    return { tabs, cards, ladder };
+  }
+}
+</script>
+</body>
+</html>

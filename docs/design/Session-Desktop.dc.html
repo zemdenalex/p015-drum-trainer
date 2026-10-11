@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сессия, компьютер</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+</helmet>
+
+<div style="{{rootStyle}}">
+
+  <nav style="flex: 0 0 220px; box-sizing: border-box; padding: 28px 16px; display: flex; flex-direction: column; gap: 4px; background: var(--paper); border-right: 1px solid var(--rule)">
+    <div style="font-weight: 700; font-size: 20px; padding: 0 14px 24px">Drum Trainer</div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+      <button type="button" style="{{n.style}}">{{n.label}}</button>
+    </sc-for>
+    <div style="margin-top: auto; padding: 16px 14px; border-radius: 12px; background: var(--paper2)">
+      <div style="font-size: 14px; color: var(--mute)">{{t.loadLabel}}</div>
+      <div style="font-size: 24px; font-weight: 700; margin: 4px 0 10px">{{t.loadValue}}</div>
+      <div style="height: 8px; border-radius: 4px; background: var(--track); overflow: hidden"><div style="width: 62%; height: 100%; background: var(--L)"></div></div>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 640px; min-width: 0; box-sizing: border-box; padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 28px">
+
+    <header style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{segs}}" as="s" hint-placeholder-count="7">
+          <div style="{{s.style}}" role="img" aria-label="{{s.label}}"><div style="{{s.inner}}"></div></div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; color: var(--mute); font-size: 15px">
+        <span>{{t.blockInfo}}</span>
+        <span>{{t.timeInfo}}</span>
+      </div>
+    </header>
+
+    <section style="display: flex; flex-direction: column; gap: 22px">
+      <div>
+        <h1 style="margin: 0; font-weight: 700; font-size: 38px; line-height: 1.1">{{t.title}}</h1>
+        <p style="margin: 8px 0 0; color: var(--mute); font-size: 17px; line-height: 1.45; max-width: 62ch">{{t.subtitle}}</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="8">
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: stretch">
+            <div style="{{c.style}}">{{c.hand}}</div>
+            <div style="text-align: center; font-size: 15px; color: var(--mute)">{{c.count}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: stretch">
+
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: baseline; gap: 14px">
+          <span style="font-weight: 700; font-size: 120px; line-height: 0.95; letter-spacing: -2px; font-variant-numeric: tabular-nums">70</span>
+          <span style="color: var(--mute); font-size: 16px; line-height: 1.4">{{t.bpmUnit}}<br>{{t.bpmSub}}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+          <button type="button" aria-label="{{t.slower}}" style="{{stepStyle}}">−5</button>
+          <button type="button" aria-label="{{t.stop}}" style="width: 84px; height: 84px; border-radius: 42px; border: 0; background: var(--primary); display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="6" y="5" width="6" height="20" rx="1.5" fill="var(--onPrimary)"/><rect x="18" y="5" width="6" height="20" rx="1.5" fill="var(--onPrimary)"/></svg>
+          </button>
+          <button type="button" aria-label="{{t.faster}}" style="{{stepStyle}}">+5</button>
+          <button type="button" style="{{skipStyle}}">{{t.skip}}</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <sc-for list="{{toggles}}" as="g" hint-placeholder-count="3">
+            <button type="button" aria-pressed="{{g.on}}" style="{{g.style}}">{{g.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px; padding: 22px 24px; border-radius: 14px; background: var(--paper); border: 1px solid var(--rule)">
+        <div style="font-size: 18px; font-weight: 600">{{t.panelTitle}}</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{tension}}" as="x" hint-placeholder-count="4">
+            <button type="button" aria-pressed="{{x.on}}" style="{{x.style}}">{{x.label}}</button>
+          </sc-for>
+        </div>
+        <ul style="margin: 0; padding-left: 20px; color: var(--mute); font-size: 15px; line-height: 1.55">
+          <li>{{t.cue1}}</li>
+          <li>{{t.cue2}}</li>
+        </ul>
+        <button type="button" style="{{painStyle}}">{{t.pain}}</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"lang":{"editor":"enum","options":["ru","en"],"default":"ru"},"$preview":{"width":1360,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const PAL = {
+      light: { bg:'#e9edf1', paper:'#fbfcfd', paper2:'#f3f6f8', ink:'#14202b', mute:'#566371', rule:'#d3dae1', L:'#c25400', R:'#1f5fbf', Lbg:'rgba(194,84,0,.10)', Rbg:'rgba(31,95,191,.10)', onL:'#ffffff', onR:'#ffffff', primary:'#14202b', onPrimary:'#ffffff', track:'#e1e6eb', warn:'#b3261e', navOn:'#e9edf1', segDone:'#8fa3b6' },
+      dark: { bg:'#1b2027', paper:'#232a33', paper2:'#2a323d', ink:'#e9e6df', mute:'#9aa3ae', rule:'#333c48', L:'#ff9f43', R:'#5ab0ff', Lbg:'rgba(255,159,67,.14)', Rbg:'rgba(90,176,255,.14)', onL:'#1b2027', onR:'#1b2027', primary:'#e9e6df', onPrimary:'#1b2027', track:'#2f3844', warn:'#ff8a7d', navOn:'#2a323d', segDone:'#56637a' }
+    };
+    const TXT = {
+      ru: {
+        nav: ['Сегодня','Левая рука','Упражнения','Метроном','Песни','Прогресс'],
+        loadLabel: 'Нагрузка на левую', loadValue: '5 из 8 минут',
+        segs: ['Разминка','Отскок левой','Двойные','Одиночные','Парадиддлы','Грув и песни','Заминка'],
+        blockInfo: 'Блок 3 из 7: двойные, 10 минут', timeInfo: 'До конца блока 3:50, до конца занятия 31 минута',
+        title: 'Двойные, восьмые', subtitle: 'Первый удар кистью, второй отскоком. Второй удар не тише первого.',
+        counts: ['1','и','2','и','3','и','4','и'],
+        bpmUnit: 'ударов в минуту', bpmSub: 'твой рабочий темп 70, цель 90',
+        slower: 'Медленнее на 5', stop: 'Остановить', faster: 'Быстрее на 5', skip: 'Пропустить блок',
+        toggles: ['Ведёт левая','Озвучить рисунок','Отсчёт на такт'],
+        panelTitle: 'Как у левой сейчас', tension: ['Свободно','Чуть напряжена','Зажимается','Зажало'],
+        cue1: 'Если второй удар слабее, снижай темп. Скорость слабый отскок не лечит.', cue2: 'Плечо опущено, на каждой паре выдох.',
+        pain: 'Рука болит, остановить занятие'
+      },
+      en: {
+        nav: ['Today','Left hand','Exercises','Metronome','Songs','Progress'],
+        loadLabel: 'Left-hand load', loadValue: '5 of 8 minutes',
+        segs: ['Warm-up','Left rebound','Doubles','Singles','Paradiddles','Groove and songs','Cool-down'],
+        blockInfo: 'Block 3 of 7: doubles, 10 minutes', timeInfo: 'Block ends in 3:50, session ends in 31 minutes',
+        title: 'Doubles, eighths', subtitle: 'First stroke from the wrist, second from the rebound. The second stroke is no softer than the first.',
+        counts: ['1','&','2','&','3','&','4','&'],
+        bpmUnit: 'beats per minute', bpmSub: 'your working tempo 70, goal 90',
+        slower: 'Slower by 5', stop: 'Stop', faster: 'Faster by 5', skip: 'Skip block',
+        toggles: ['Left hand leads','Hear the pattern','Count-in bar'],
+        panelTitle: 'How the left hand feels', tension: ['Free','A little tense','Tightening','Locked up'],
+        cue1: "If the second stroke is weaker, slow down. Speed won't fix a weak rebound.", cue2: 'Shoulder down, breathe out on every pair.',
+        pain: 'Hand hurts, stop the session'
+      }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const lang = this.props.lang === 'en' ? 'en' : 'ru';
+    const P = PAL[theme];
+    const t = TXT[lang];
+    const vars = '--bg:' + P.bg + ';--paper:' + P.paper + ';--paper2:' + P.paper2 + ';--ink:' + P.ink + ';--mute:' + P.mute + ';--rule:' + P.rule + ';--L:' + P.L + ';--R:' + P.R + ';--primary:' + P.primary + ';--onPrimary:' + P.onPrimary + ';--track:' + P.track + ';';
+    const rootStyle = vars + "width:100%;min-height:860px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:stretch;background:var(--bg);color:var(--ink);font-family:'Golos Text',system-ui,sans-serif";
+
+    const nav = t.nav.map((label, i) => ({ label, style: 'display:block;width:100%;box-sizing:border-box;text-align:left;border:0;font-family:inherit;font-size:16px;cursor:pointer;padding:12px 14px;border-radius:10px;min-height:44px;background:' + (i === 0 ? P.navOn : 'transparent') + ';color:' + (i === 0 ? P.ink : P.mute) + ';font-weight:' + (i === 0 ? 600 : 400) }));
+
+    const grow = [4, 8, 10, 8, 8, 18, 4];
+    const segs = t.segs.map((label, i) => ({
+      label,
+      style: 'flex:' + grow[i] + ' 1 0;height:10px;border-radius:5px;overflow:hidden;min-width:0;background:' + (i < 2 ? P.segDone : P.track),
+      inner: 'height:100%;background:' + P.ink + ';width:' + (i === 2 ? '62%' : '0%')
+    }));
+
+    const hands = ['R','R','L','L','R','R','L','L'];
+    const cells = hands.map((hand, i) => {
+      const on = i === 2;
+      const base = 'box-sizing:border-box;height:160px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:64px;line-height:1;border:2px solid ' + (hand === 'L' ? P.L : P.R);
+      const look = on ? ';background:' + (hand === 'L' ? P.L : P.R) + ';color:' + (hand === 'L' ? P.onL : P.onR) : ';background:' + (hand === 'L' ? P.Lbg : P.Rbg) + ';color:' + (hand === 'L' ? P.L : P.R);
+      return { hand, count: t.counts[i], style: base + look };
+    });
+
+    const stepStyle = 'width:56px;height:56px;border-radius:28px;border:1.5px solid ' + P.rule + ';background:' + P.paper + ';color:' + P.ink + ';font-family:inherit;font-size:20px;font-weight:600;cursor:pointer';
+    const chip = (on) => 'font-family:inherit;cursor:pointer;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid ' + (on ? P.primary : P.rule) + ';background:' + (on ? P.primary : P.paper) + ';color:' + (on ? P.onPrimary : P.ink) + ';font-weight:' + (on ? 600 : 400);
+    const skipStyle = chip(false) + ';margin-left:8px';
+    const toggles = t.toggles.map((label, i) => ({ label, on: i !== 1, style: chip(i !== 1) }));
+    const tension = t.tension.map((label, i) => ({ label, on: i === 1, style: 'font-family:inherit;cursor:pointer;font-size:15px;min-height:44px;padding:0 14px;border-radius:12px;flex:1 1 auto;border:1.5px solid ' + (i === 1 ? P.L : P.rule) + ';box-shadow:' + (i === 1 ? 'inset 0 0 0 1px ' + P.L : 'none') + ';background:' + P.paper2 + ';color:' + P.ink }));
+    const painStyle = 'align-self:flex-start;min-height:44px;padding:0 18px;border-radius:12px;font-family:inherit;font-size:15px;cursor:pointer;background:transparent;border:1.5px solid ' + P.warn + ';color:' + P.warn;
+
+    return { rootStyle, nav, segs, cells, stepStyle, skipStyle, toggles, tension, painStyle, t };
+  }
+}
+</script>
+</body>
+</html>

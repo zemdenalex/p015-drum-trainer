@@ -1,0 +1,15 @@
+node_modules
+dist
+release
+*.log
+graph/.pending/
+src-tauri/target
+.remember/
+ref/
+
+# internal notes stay local (Denis 11.10: public repo = code only)
+CLAUDE.md
+graph/
+docs/PROJECT-CONTEXT.md
+docs/tasks-*.md
+docs/P015-*-chk-*.md

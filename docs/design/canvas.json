@@ -1,0 +1,41 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-10-09T23:05:00Z" },
+  "title": "Drum Trainer: единый интерфейс",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1360, "h": 860, "title": "План дня: компьютер, светлая, RU", "expand": "fill" },
+    "Today-Desktop-Dark.dc.html": { "x": 1440, "y": 0, "w": 1360, "h": 860, "title": "План дня: компьютер, тёмная, EN", "expand": "fill" },
+    "Today-Mobile.dc.html": { "x": 2880, "y": 0, "w": 390, "h": 844, "title": "План дня: телефон, светлая, EN" },
+    "Today-Mobile-Dark.dc.html": { "x": 3350, "y": 0, "w": 390, "h": 844, "title": "План дня: телефон, тёмная, RU" },
+    "Session-Desktop.dc.html": { "x": 0, "y": 1200, "w": 1360, "h": 860, "title": "Сессия: компьютер, светлая, RU", "expand": "fill" },
+    "Session-Desktop-Dark.dc.html": { "x": 1440, "y": 1200, "w": 1360, "h": 860, "title": "Сессия: компьютер, тёмная, EN", "expand": "fill" },
+    "Session-Mobile.dc.html": { "x": 2880, "y": 1200, "w": 390, "h": 844, "title": "Сессия: телефон, светлая, EN" },
+    "Session-Mobile-Dark.dc.html": { "x": 3350, "y": 1200, "w": 390, "h": 844, "title": "Сессия: телефон, тёмная, RU" },
+    "Hand-Desktop.dc.html": { "x": 0, "y": 2400, "w": 1360, "h": 860, "title": "Левая рука: компьютер, светлая, RU", "expand": "fill" },
+    "Hand-Desktop-Dark.dc.html": { "x": 1440, "y": 2400, "w": 1360, "h": 860, "title": "Левая рука: компьютер, тёмная, EN", "expand": "fill" },
+    "Hand-Mobile.dc.html": { "x": 2880, "y": 2400, "w": 390, "h": 844, "title": "Левая рука: телефон, светлая, EN" },
+    "Hand-Mobile-Dark.dc.html": { "x": 3350, "y": 2400, "w": 390, "h": 844, "title": "Левая рука: телефон, тёмная, RU" }
+  },
+  "order": [
+    "Main.dc.html",
+    "Today-Desktop-Dark.dc.html",
+    "Today-Mobile.dc.html",
+    "Today-Mobile-Dark.dc.html",
+    "Session-Desktop.dc.html",
+    "Session-Desktop-Dark.dc.html",
+    "Session-Mobile.dc.html",
+    "Session-Mobile-Dark.dc.html",
+    "Hand-Desktop.dc.html",
+    "Hand-Desktop-Dark.dc.html",
+    "Hand-Mobile.dc.html",
+    "Hand-Mobile-Dark.dc.html"
+  ],
+  "notes": {
+    "titleToday": { "x": 0, "y": -260, "text": "План дня", "kind": "title1", "maxW": 3740 },
+    "titleSession": { "x": 0, "y": 940, "text": "Сессия", "kind": "title1", "maxW": 3740 },
+    "titleHand": { "x": 0, "y": 2140, "text": "Левая рука", "kind": "title1", "maxW": 3740 }
+  },
+  "designSystems": []
+}
