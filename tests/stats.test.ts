@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, bestTempos, gripCompare, minutesByWeek, streak, tensionTrend } from '../src/lib/stats';
+import { addDays, bestTempos, gripCompare, minutesByDay, minutesByWeek, streak, tensionTrend } from '../src/lib/stats';
 import type { SessionLog } from '../src/store/store';
 
 const S = (date: string, sec: number, blocks: SessionLog['blocks'] = []): SessionLog => ({ id: date + sec, date, startedAt: 0, planMin: 30, sec, handState: 'fresh', pain: false, blocks });
@@ -16,6 +16,20 @@ describe('stats', () => {
     expect(streak(s.slice(0, 2), '2026-10-10')).toBe(2);
     expect(streak([S('2026-10-09', 60)], '2026-10-10')).toBe(0);
     expect(streak([S('2026-10-07', 600), S('2026-10-09', 600)], '2026-10-10')).toBe(1);
+  });
+  it('totals unordered sessions by day before rounding and ignores dates outside the window', () => {
+    const sessions = [
+      S('2024-03-01', 29), S('2024-02-29', 15), S('2024-02-27', 600),
+      S('2024-03-02', 600), S('2024-02-29', 16),
+    ];
+    expect(minutesByDay(sessions, '2024-03-01', 3)).toEqual([
+      { date: '2024-02-28', min: 0 },
+      { date: '2024-02-29', min: 1 },
+      { date: '2024-03-01', min: 0 },
+    ]);
+    expect(minutesByDay(sessions, '2024-03-01', 0)).toEqual([]);
+    expect(minutesByWeek([], '2024-03-01', 2)).toEqual([0, 0]);
+    expect(minutesByWeek([S('2024-02-29', 29), S('2024-03-01', 29)], '2024-03-01', 1)).toEqual([0]);
   });
   it('minutesByWeek', () => {
     const w = minutesByWeek([S('2026-10-10', 1800), S('2026-10-03', 600)], '2026-10-10', 2);
