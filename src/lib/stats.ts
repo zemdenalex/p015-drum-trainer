@@ -22,12 +22,18 @@ export function streak(sessions: SessionLog[], today: string): number {
 }
 
 export function minutesByDay(sessions: SessionLog[], today: string, days: number): { date: string; min: number }[] {
-  const out: { date: string; min: number }[] = [];
+  const dates: string[] = [];
+  const seconds = new Map<string, number>();
   for (let i = days - 1; i >= 0; i--) {
     const date = addDays(today, -i);
-    out.push({ date, min: Math.round(sessions.filter((s) => s.date === date).reduce((a, s) => a + s.sec, 0) / 60) });
+    dates.push(date);
+    seconds.set(date, 0);
   }
-  return out;
+  for (const { date, sec } of sessions) {
+    const total = seconds.get(date);
+    if (total !== undefined) seconds.set(date, total + sec);
+  }
+  return dates.map((date) => ({ date, min: Math.round(seconds.get(date)! / 60) }));
 }
 
 export function minutesByWeek(sessions: SessionLog[], today: string, weeks: number): number[] {
